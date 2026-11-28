@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Language, LANGUAGE_NAMES } from '@/lib/language'
 import type { PlaylistStatus } from '@/lib/transcribe-jobs'
+import PhoneDownloadQR from '@/components/PhoneDownloadQR'
 
 type Source = 'link' | 'zip'
 
@@ -157,6 +158,11 @@ export default function PlaylistExporter({ lang }: { lang: Language }) {
         >
           Download playlist ({doneCount} {doneCount === 1 ? 'song' : 'songs'}) ↓
         </a>
+      )}
+
+      {/* Only once the job has finished, so the phone never gets a partial playlist. */}
+      {jobId && !busy && doneCount > 0 && (
+        <PhoneDownloadQR path={`/api/playlist/${jobId}/export?lang=${lang}`} />
       )}
     </div>
   )
